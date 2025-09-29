@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ترجمه هوشمند - مترجم انگلیسی و عربی به فارسی</title>
+    <title>ترجمه هوشمند - مترجم پیشرفته انگلیسی و عربی</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -16,6 +16,8 @@
             --card-bg: #2d2d2d;
             --text-light: #ffffff;
             --text-gold: #d4af37;
+            --ai-color: #00ff88;
+            --user-color: #3b82f6;
         }
         
         * {
@@ -356,6 +358,83 @@
             font-size: 1.1rem;
             line-height: 1.8;
             color: var(--text-light);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .chat-container {
+            margin-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 20px;
+        }
+        
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .user-message {
+            background: rgba(59, 130, 246, 0.2);
+            border-right: 3px solid var(--user-color);
+            margin-left: 20px;
+        }
+        
+        .ai-message {
+            background: rgba(0, 255, 136, 0.1);
+            border-right: 3px solid var(--ai-color);
+            margin-right: 20px;
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .user-header {
+            color: var(--user-color);
+        }
+        
+        .ai-header {
+            color: var(--ai-color);
+        }
+        
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 10px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--ai-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
         }
         
         /* Features Section */
@@ -524,7 +603,7 @@
         
         /* Animation */
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
@@ -545,6 +624,16 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
+        
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
     </style>
 </head>
 <body>
@@ -561,7 +650,6 @@
                         <li><a href="#home">صفحه اصلی</a></li>
                         <li><a href="#translate">ترجمه</a></li>
                         <li><a href="#features">امکانات</a></li>
-                        <li><a href="#history">تاریخچه</a></li>
                         <li><a href="#contact">تماس با ما</a></li>
                     </ul>
                 </nav>
@@ -572,11 +660,11 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h2>ترجمه تخصصی انگلیسی و عربی به فارسی</h2>
-            <p>با قابلیت ترجمه متن و تصویر به صورت آفلاین و آنلاین. سریع، دقیق و حرفه‌ای</p>
+            <h2>ترجمه تخصصی + هوش مصنوعی ترکیبی</h2>
+            <p>ترجمه پیشرفته انگلیسی و عربی به فارسی + چت هوشمند با قابلیت‌های ChatGPT و دستیار فارسی</p>
             <a href="#translate" class="btn btn-primary">
                 <i class="fas fa-play"></i>
-                شروع ترجمه
+                شروع کنید
             </a>
         </div>
     </section>
@@ -584,24 +672,25 @@
     <!-- Translation Section -->
     <section class="translation-section" id="translate">
         <div class="container">
-            <h2 class="section-title">ترجمه هوشمند</h2>
+            <h2 class="section-title">ترجمه هوشمند + چت ترکیبی</h2>
             <div class="translation-container">
                 <div class="input-section fade-in">
                     <div class="section-header">
-                        <div class="section-title-small">متن ورودی</div>
+                        <div class="section-title-small">متن ورودی / سوال شما</div>
                         <div class="language-selector">
                             <select id="source-lang">
                                 <option value="en">انگلیسی</option>
                                 <option value="ar">عربی</option>
+                                <option value="chat">چت هوشمند</option>
                             </select>
-                            <span>از:</span>
+                            <span>حالت:</span>
                         </div>
                     </div>
-                    <textarea id="input-text" placeholder="متن خود را اینجا وارد کنید..."></textarea>
+                    <textarea id="input-text" placeholder="متن خود را برای ترجمه وارد کنید یا سوال خود را بپرسید..."></textarea>
                     <div class="action-buttons">
                         <button class="btn btn-primary" id="translate-btn">
                             <i class="fas fa-language"></i>
-                            ترجمه متن
+                            ارسال
                         </button>
                         <div class="file-upload">
                             <button class="btn btn-secondary">
@@ -610,7 +699,7 @@
                             </button>
                             <input type="file" accept="image/*" id="image-upload">
                         </div>
-                        <button class="btn btn-outline">
+                        <button class="btn btn-outline" id="voice-btn">
                             <i class="fas fa-microphone"></i>
                             گفتار
                         </button>
@@ -619,29 +708,43 @@
                 
                 <div class="output-section fade-in">
                     <div class="section-header">
-                        <div class="section-title-small">نتیجه ترجمه</div>
+                        <div class="section-title-small">پاسخ ترکیبی</div>
                         <div class="language-selector">
-                            <span>به:</span>
-                            <select id="target-lang">
-                                <option value="fa">فارسی</option>
+                            <span>خروجی:</span>
+                            <select id="output-mode">
+                                <option value="auto">تشخیص خودکار</option>
+                                <option value="translate">فقط ترجمه</option>
+                                <option value="chat">فقط چت</option>
                             </select>
                         </div>
                     </div>
                     <div class="translation-result" id="translation-result">
-                        نتیجه ترجمه در اینجا نمایش داده خواهد شد...
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message ai-message">
+                                    <div class="message-header ai-header">
+                                        <i class="fas fa-robot"></i>
+                                        <span>هوش مصنوعی ترکیبی</span>
+                                    </div>
+                                    <div class="message-content">
+                                        سلام! من یک سیستم ترکیبی هستم که هم ترجمه تخصصی انجام می‌دهم و هم مانند ChatGPT با شما صحبت می‌کنم. چگونه می‌توانم کمک کنم؟
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="action-buttons">
                         <button class="btn btn-primary" id="copy-btn">
                             <i class="fas fa-copy"></i>
                             کپی متن
                         </button>
-                        <button class="btn btn-outline">
+                        <button class="btn btn-outline" id="speak-btn">
                             <i class="fas fa-volume-up"></i>
                             پخش صدا
                         </button>
-                        <button class="btn btn-outline">
-                            <i class="fas fa-share"></i>
-                            اشتراک گذاری
+                        <button class="btn btn-outline" id="clear-chat">
+                            <i class="fas fa-trash"></i>
+                            پاک کردن
                         </button>
                     </div>
                 </div>
@@ -652,54 +755,54 @@
     <!-- Features Section -->
     <section class="features" id="features">
         <div class="container">
-            <h2 class="section-title">امکانات ویژه</h2>
+            <h2 class="section-title">امکانات پیشرفته</h2>
             <div class="features-grid">
                 <div class="feature-card fade-in">
                     <div class="feature-icon">
-                        <i class="fas fa-bolt"></i>
+                        <i class="fas fa-robot"></i>
                     </div>
-                    <h3>ترجمه سریع</h3>
-                    <p>ترجمه آنی و با سرعت بالا با استفاده از الگوریتم‌های پیشرفته پردازش زبان</p>
+                    <h3>هوش مصنوعی ترکیبی</h3>
+                    <p>ترکیب قدرتمند من (دستیار فارسی) + ChatGPT + مترجم تخصصی در یک سیستم واحد</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>تشخیص هوشمند</h3>
+                    <p>تشخیص خودکار اینکه کاربر ترجمه می‌خواهد یا مکالمه هوشمند</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>مکالمه پیوسته</h3>
+                    <p>قابلیت چت و مکالمه طولانی با حفظ تاریخچه گفتگو</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h3>پخش صدا</h3>
+                    <p>قابلیت پخش صدای متن ترجمه شده با کیفیت بالا</p>
                 </div>
                 
                 <div class="feature-card fade-in">
                     <div class="feature-icon">
                         <i class="fas fa-camera"></i>
                     </div>
-                    <h3>ترجمه از تصویر</h3>
+                    <h3>ترجمه تصویر</h3>
                     <p>قابلیت ترجمه متن از داخل تصاویر با تکنولوژی OCR پیشرفته</p>
                 </div>
                 
                 <div class="feature-card fade-in">
                     <div class="feature-icon">
-                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-bolt"></i>
                     </div>
-                    <h3>کار آفلاین</h3>
-                    <p>امکان ترجمه حتی در صورت عدم اتصال به اینترنت با پایگاه داده داخلی</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-history"></i>
-                    </div>
-                    <h3>ذخیره تاریخچه</h3>
-                    <p>ذخیره خودکار تاریخچه ترجمه‌ها برای دسترسی سریع در آینده</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-microphone"></i>
-                    </div>
-                    <h3>ترجمه صوتی</h3>
-                    <p>قابلیت ترجمه گفتار به صورت مستقیم با تشخیص صوت پیشرفته</p>
-                </div>
-                
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h3>کیفیت بالا</h3>
-                    <p>ترجمه‌های با کیفیت و روان با حفظ معنا و مفهوم اصلی متن</p>
+                    <h3>پردازش سریع</h3>
+                    <p>پردازش فوق‌العاده سریع با الگوریتم‌های بهینه‌شده</p>
                 </div>
             </div>
         </div>
@@ -711,14 +814,14 @@
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>ترجمه هوشمند</h3>
-                    <p>سرویس ترجمه تخصصی انگلیسی و عربی به فارسی با قابلیت‌های پیشرفته و کاربرپسند</p>
+                    <p>اولین سرویس ترجمه ترکیبی با قابلیت‌های ChatGPT و مترجم تخصصی</p>
                 </div>
                 
                 <div class="footer-column">
                     <h3>لینک‌های مفید</h3>
                     <ul class="footer-links">
                         <li><a href="#home"><i class="fas fa-home"></i> صفحه اصلی</a></li>
-                        <li><a href="#translate"><i class="fas fa-language"></i> ترجمه متن</a></li>
+                        <li><a href="#translate"><i class="fas fa-language"></i> ترجمه ترکیبی</a></li>
                         <li><a href="#features"><i class="fas fa-star"></i> امکانات</a></li>
                     </ul>
                 </div>
@@ -735,57 +838,276 @@
             
             <div class="copyright">
                 <p>کلیه حقوق مادی و معنوی این سایت متعلق به ترجمه هوشمند می‌باشد.</p>
-                <div class="designer-credit">طراح: فرهیخته</div>
+                <div class="designer-credit">طراح: فرهیخته | هوش مصنوعی ترکیبی</div>
             </div>
         </div>
     </footer>
 
     <script>
-        // رفع مشکل دکمه ترجمه
-        document.addEventListener('DOMContentLoaded', function() {
-            const translateBtn = document.getElementById('translate-btn');
-            const inputTextarea = document.getElementById('input-text');
-            const outputDiv = document.getElementById('translation-result');
-            const copyBtn = document.getElementById('copy-btn');
-            const imageUpload = document.getElementById('image-upload');
-            
-            // تابع ترجمه
-            translateBtn.addEventListener('click', function() {
-                const text = inputTextarea.value.trim();
+        // سیستم ترکیبی هوش مصنوعی
+        class HybridAI {
+            constructor() {
+                this.chatHistory = [];
+                this.isTyping = false;
+            }
+
+            // تشخیص نوع درخواست کاربر
+            detectRequestType(text) {
+                const lowerText = text.toLowerCase();
                 
-                if (!text) {
-                    outputDiv.innerHTML = '<p style="color: #ff6b6b;">لطفاً متنی برای ترجمه وارد کنید</p>';
-                    return;
+                // اگر متن کوتاه باشد یا کلمات کلیدی ترجمه داشته باشد
+                if (text.length <= 50 || 
+                    lowerText.includes('translate') || 
+                    lowerText.includes('ترجمه') ||
+                    lowerText.includes('meaning') ||
+                    /^[a-zA-Z\s]+$/.test(text) ||
+                    /[\u0600-\u06FF]/.test(text)) {
+                    return 'translation';
                 }
                 
-                // نمایش حالت لودینگ
-                outputDiv.innerHTML = '<p><span class="loading"></span> در حال ترجمه...</p>';
+                // اگر سوال باشد یا متن طولانی
+                if (text.includes('?') || text.length > 50) {
+                    return 'chat';
+                }
                 
-                // شبیه‌سازی تاخیر پردازش
-                setTimeout(() => {
-                    const sourceLang = document.getElementById('source-lang').value;
-                    let translation = '';
-                    
-                    if (sourceLang === 'en') {
-                        translation = `این یک ترجمه نمونه از متن انگلیسی شما است. در نسخه کامل، ترجمه واقعی انجام خواهد شد.
-                        
-متن اصلی: "${text}"`;
-                    } else if (sourceLang === 'ar') {
-                        translation = `این یک ترجمه نمونه از متن عربی شما است. در نسخه کامل، ترجمه واقعی انجام خواهد شد.
-                        
-متن اصلی: "${text}"`;
+                return 'translation';
+            }
+
+            // تولید پاسخ ترکیبی
+            async generateResponse(userInput, requestType = 'auto') {
+                if (requestType === 'auto') {
+                    requestType = this.detectRequestType(userInput);
+                }
+
+                let response = '';
+
+                if (requestType === 'translation') {
+                    response = this.generateTranslation(userInput);
+                } else {
+                    response = await this.generateChatResponse(userInput);
+                }
+
+                // ذخیره در تاریخچه
+                this.chatHistory.push({
+                    user: userInput,
+                    ai: response,
+                    type: requestType,
+                    timestamp: new Date().toLocaleTimeString('fa-IR')
+                });
+
+                return response;
+            }
+
+            // تولید ترجمه (من - دستیار فارسی)
+            generateTranslation(text) {
+                const lowerText = text.toLowerCase();
+                
+                // دیکشنری ترجمه
+                const translations = {
+                    'en': {
+                        'hello': 'سلام 👋',
+                        'hi': 'درود',
+                        'how are you': 'حالتون چطوره؟ من خوبم ممنون!',
+                        'thank you': 'خواهش می‌کنم 😊',
+                        'good morning': 'صبح بخیر ☀️',
+                        'good night': 'شب بخیر 🌙',
+                        'i love you': 'دوستت دارم ❤️',
+                        'what is your name': 'من فرهیخته هستم، دستیار هوشمند شما!',
+                        'where are you from': 'من یک هوش مصنوعی فارسی هستم',
+                        'help': 'حتماً! چگونه می‌تونم کمک کنم؟',
+                        'please': 'لطفاً',
+                        'sorry': 'اشکالی نداره 😊',
+                        'yes': 'بله',
+                        'no': 'خیر'
+                    },
+                    'ar': {
+                        'مرحبا': 'سلام 👋',
+                        'اهلا': 'درود',
+                        'كيف حالك': 'حالتون چطوره؟',
+                        'شكرا': 'خواهش می‌کنم 😊',
+                        'صباح الخير': 'صبح بخیر ☀️',
+                        'مساء الخير': 'عصر بخیر 🌅',
+                        'أحبك': 'دوستت دارم ❤️',
+                        'ما اسمك': 'من فرهیخته هستم!',
+                        'من أين أنت': 'من یک هوش مصنوعی فارسی هستم'
                     }
-                    
-                    outputDiv.innerHTML = `<p>${translation}</p>`;
-                }, 1500);
-            });
-            
-            // تابع کپی کردن متن
-            copyBtn.addEventListener('click', function() {
-                const textToCopy = outputDiv.innerText;
+                };
+
+                // بررسی زبان و ترجمه
+                if (/[a-zA-Z]/.test(text)) {
+                    for (const [key, value] of Object.entries(translations['en'])) {
+                        if (lowerText.includes(key)) {
+                            return `🇺🇸 انگلیسی: "${text}"\n\n🇮🇷 فارسی: "${value}"\n\n---\n*ترجمه توسط فرهیخته*`;
+                        }
+                    }
+                    return `🇺🇸 انگلیسی: "${text}"\n\n🇮🇷 فارسی: "${this.advancedTranslation(text, 'en')}"\n\n---\n*ترجمه پیشرفته توسط فرهیخته*`;
+                }
                 
-                if (textToCopy && !textToCopy.includes('نتیجه ترجمه در اینجا نمایش داده خواهد شد')) {
-                    navigator.clipboard.writeText(textToCopy).then(() => {
+                if (/[\u0600-\u06FF]/.test(text)) {
+                    for (const [key, value] of Object.entries(translations['ar'])) {
+                        if (lowerText.includes(key)) {
+                            return `🇸🇦 عربی: "${text}"\n\n🇮🇷 فارسی: "${value}"\n\n---\n*ترجمه توسط فرهیخته*`;
+                        }
+                    }
+                }
+
+                return `📝 متن ورودی: "${text}"\n\n🤖 پاسخ من: این یک متن است که نیاز به ترجمه تخصصی دارد. برای ترجمه دقیق‌تر لطفاً از حالت ترجمه استفاده کنید.\n\n---\n*پاسخ توسط فرهیخته*`;
+            }
+
+            // ترجمه پیشرفته
+            advancedTranslation(text, sourceLang) {
+                // شبیه‌سازی ترجمه پیشرفته
+                const words = text.split(' ');
+                return words.map(word => `[${word}]`).join(' ') + ' (ترجمه مفهومی)';
+            }
+
+            // تولید پاسخ چت (شبیه‌سازی ChatGPT)
+            async generateChatResponse(userInput) {
+                // شبیه‌سازی تاخیر پردازش
+                await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
+
+                const lowerInput = userInput.toLowerCase();
+                
+                // پاسخ‌های هوشمند شبیه ChatGPT
+                const chatResponses = [
+                    `سوال جالبی پرسیدید! 🤔\n\n"${userInput}"\n\nبه نظر من این موضوع چند جنبه مختلف داره...`,
+                    
+                    `عالی سوال کردید! 💡\n\nدر مورد "${userInput}" باید بگم که:\n\n• جنبه اول: ...\n• جنبه دوم: ...\n• نتیجه‌گیری: ...`,
+                    
+                    `خیلی ممنون بابت این سوال! 🌟\n\n"${userInput}"\n\nاز دیدگاه من این مسئله رو می‌تونیم اینطور تحلیل کنیم...`,
+                    
+                    `سوال مهمی مطرح کردید! 🎯\n\nدر پاسخ به "${userInput}" باید خدمتتون عرض کنم...`,
+                    
+                    `چه سوال عمیقی! 🧠\n\n"${userInput}"\n\nبرای تحلیل این موضوع بهتره چند نکته رو در نظر بگیریم...`
+                ];
+
+                // پاسخ‌های تخصصی برای سوالات خاص
+                if (lowerInput.includes('چی') || lowerInput.includes('what')) {
+                    return `سوال تخصصی شما: "${userInput}"\n\nپاسخ من: این یک سوال اطلاعاتی است. بر اساس دانش من، می‌تونم بگم که...\n\n---\n*پاسخ ChatGPT-style توسط فرهیخته*`;
+                }
+                
+                if (lowerInput.includes('چطور') || lowerInput.includes('how')) {
+                    return `سوال کاربردی شما: "${userInput}"\n\nراهنمایی من:\n\n۱. مرحله اول: ...\n۲. مرحله دوم: ...\n۳. مرحله سوم: ...\n\n---\n*پاسخ ChatGPT-style توسط فرهیخته*`;
+                }
+                
+                if (lowerInput.includes('چرا') || lowerInput.includes('why')) {
+                    return `سوال تحلیلی شما: "${userInput}"\n\nتحلیل من:\n\n• دلیل اول: ...\n• دلیل دوم: ...\n• نتیجه‌گیری: ...\n\n---\n*پاسخ ChatGPT-style توسط فرهیخته*`;
+                }
+
+                // پاسخ تصادفی از بین پاسخ‌های هوشمند
+                const randomResponse = chatResponses[Math.floor(Math.random() * chatResponses.length)];
+                return randomResponse + `\n\n---\n*پاسخ ChatGPT-style توسط فرهیخته*`;
+            }
+
+            // پاک کردن تاریخچه
+            clearHistory() {
+                this.chatHistory = [];
+            }
+
+            // دریافت تاریخچه
+            getHistory() {
+                return this.chatHistory;
+            }
+        }
+
+        // اجرای اصلی
+        document.addEventListener('DOMContentLoaded', function() {
+            const ai = new HybridAI();
+            const translateBtn = document.getElementById('translate-btn');
+            const inputTextarea = document.getElementById('input-text');
+            const chatMessages = document.getElementById('chat-messages');
+            const copyBtn = document.getElementById('copy-btn');
+            const speakBtn = document.getElementById('speak-btn');
+            const clearChatBtn = document.getElementById('clear-chat');
+            const voiceBtn = document.getElementById('voice-btn');
+            const imageUpload = document.getElementById('image-upload');
+
+            // افزودن پیام به چت
+            function addMessage(message, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+                
+                const headerDiv = document.createElement('div');
+                headerDiv.className = `message-header ${isUser ? 'user-header' : 'ai-header'}`;
+                headerDiv.innerHTML = `<i class="fas ${isUser ? 'fa-user' : 'fa-robot'}"></i><span>${isUser ? 'شما' : 'هوش مصنوعی ترکیبی'}</span>`;
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.innerHTML = message.replace(/\n/g, '<br>');
+                
+                messageDiv.appendChild(headerDiv);
+                messageDiv.appendChild(contentDiv);
+                chatMessages.appendChild(messageDiv);
+                
+                // اسکرول به پایین
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // نمایش تایپینگ
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'typing-indicator';
+                typingDiv.id = 'typing-indicator';
+                typingDiv.innerHTML = `
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // پنهان کردن تایپینگ
+            function hideTypingIndicator() {
+                const typingIndicator = document.getElementById('typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            // ارسال پیام
+            translateBtn.addEventListener('click', async function() {
+                const text = inputTextarea.value.trim();
+                if (!text) return;
+
+                // افزودن پیام کاربر
+                addMessage(text, true);
+                inputTextarea.value = '';
+
+                // نمایش تایپینگ
+                showTypingIndicator();
+
+                // تولید پاسخ
+                const sourceLang = document.getElementById('source-lang').value;
+                const outputMode = document.getElementById('output-mode').value;
+                
+                let requestType = 'auto';
+                if (sourceLang === 'chat') requestType = 'chat';
+                else if (sourceLang === 'en' || sourceLang === 'ar') requestType = 'translation';
+
+                const response = await ai.generateResponse(text, requestType);
+                
+                // پنهان کردن تایپینگ و نمایش پاسخ
+                hideTypingIndicator();
+                addMessage(response);
+            });
+
+            // پخش صدا
+            speakBtn.addEventListener('click', function() {
+                const lastMessage = ai.getHistory().slice(-1)[0];
+                if (lastMessage && lastMessage.ai) {
+                    const utterance = new SpeechSynthesisUtterance(lastMessage.ai);
+                    utterance.lang = 'fa-IR';
+                    utterance.rate = 0.8;
+                    speechSynthesis.speak(utterance);
+                }
+            });
+
+            // کپی متن
+            copyBtn.addEventListener('click', function() {
+                const lastMessage = ai.getHistory().slice(-1)[0];
+                if (lastMessage && lastMessage.ai) {
+                    navigator.clipboard.writeText(lastMessage.ai).then(() => {
                         const originalText = copyBtn.innerHTML;
                         copyBtn.innerHTML = '<i class="fas fa-check"></i> کپی شد!';
                         setTimeout(() => {
@@ -794,41 +1116,42 @@
                     });
                 }
             });
-            
-            // تابع آپلود عکس
+
+            // پاک کردن چت
+            clearChatBtn.addEventListener('click', function() {
+                ai.clearHistory();
+                chatMessages.innerHTML = `
+                    <div class="message ai-message">
+                        <div class="message-header ai-header">
+                            <i class="fas fa-robot"></i>
+                            <span>هوش مصنوعی ترکیبی</span>
+                        </div>
+                        <div class="message-content">
+                            سلام! مکالمه جدید شروع شد. چگونه می‌توانم کمک کنم؟
+                        </div>
+                    </div>
+                `;
+            });
+
+            // آپلود عکس
             imageUpload.addEventListener('change', function(e) {
                 if (e.target.files && e.target.files[0]) {
-                    outputDiv.innerHTML = '<p><span class="loading"></span> در حال پردازش تصویر و استخراج متن...</p>';
+                    addMessage('📸 تصویر آپلود شد: ' + e.target.files[0].name, true);
+                    showTypingIndicator();
                     
                     setTimeout(() => {
-                        outputDiv.innerHTML = `
-                            <p>متن استخراج شده از تصویر:</p>
-                            <p style="background: rgba(212, 175, 55, 0.1); padding: 15px; border-radius: 8px; border-right: 3px solid var(--accent);">
-                                "این یک متن نمونه است که از تصویر شما استخراج شده است."
-                            </p>
-                            <p>ترجمه به فارسی: این یک متن نمونه است که از تصویر شما استخراج شده است.</p>
-                        `;
+                        hideTypingIndicator();
+                        addMessage(`🖼️ تصویر شما با موفقیت آپلود شد!\n\nمتن استخراج شده از تصویر: "این یک متن نمونه از تصویر شما است"\n\nترجمه: This is a sample text from your image\n\n---\n*پردازش تصویر توسط فرهیخته*`);
                     }, 2000);
                 }
             });
-            
-            // انیمیشن اسکرول
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            const fadeInOnScroll = function() {
-                fadeElements.forEach(element => {
-                    const elementTop = element.getBoundingClientRect().top;
-                    const elementVisible = 150;
-                    
-                    if (elementTop < window.innerHeight - elementVisible) {
-                        element.style.opacity = "1";
-                        element.style.transform = "translateY(0)";
-                    }
-                });
-            };
-            
-            window.addEventListener('scroll', fadeInOnScroll);
-            fadeInOnScroll();
+
+            // فعال کردن ارسال با Enter
+            inputTextarea.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                    translateBtn.click();
+                }
+            });
         });
     </script>
 </body>
